@@ -1,0 +1,108 @@
+{
+	"info": {
+		"_postman_id": "9b2bc2bf-91f1-42f2-a4fb-f51dea67dbc9",
+		"name": "T02_CLIENT_CRUD-Vinum-AW",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "48030598",
+		"_collection_link": "https://gianmarco-castillo-5877217.postman.co/workspace/Castillo-Flores-Gianmarco's-Wor~c2a5343d-77ad-4406-837d-bab1404cac32/collection/48030598-9b2bc2bf-91f1-42f2-a4fb-f51dea67dbc9?action=share&source=collection_link&creator=48030598"
+	},
+	"item": [
+		{
+			"name": "CREATE | CREAR",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{vinmURL}}/v1/api/client/save",
+					"host": [
+						"{{vinmURL}}"
+					],
+					"path": [
+						"v1",
+						"api",
+						"client",
+						"save"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "READ | LISTAR",
+			"request": {
+				"method": "GET",
+				"header": []
+			},
+			"response": []
+		},
+		{
+			"name": "READ | LISTAR POR ID",
+			"request": {
+				"method": "GET",
+				"header": []
+			},
+			"response": []
+		},
+		{
+			"name": "READ | LISTAR POR ESTADO",
+			"request": {
+				"method": "GET",
+				"header": []
+			},
+			"response": []
+		},
+		{
+			"name": "UPDATE | EDITAR",
+			"request": {
+				"method": "PUT",
+				"header": [],
+				"url": {
+					"raw": "{{vinmURL}}/v1/api/client/update/{id}",
+					"host": [
+						"{{vinmURL}}"
+					],
+					"path": [
+						"v1",
+						"api",
+						"client",
+						"update",
+						"{id}"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "DELETE | ELIMINAR",
+			"request": {
+				"method": "PATCH",
+				"header": []
+			},
+			"response": []
+		},
+		{
+			"name": "RESTORE | RESTAURAR",
+			"request": {
+				"method": "PATCH",
+				"header": []
+			},
+			"response": []
+		}
+	],
+	"variable": [
+		{
+			"key": "vinmURL",
+			"value": "",
+			"type": "default"
+		}
+	]
+}

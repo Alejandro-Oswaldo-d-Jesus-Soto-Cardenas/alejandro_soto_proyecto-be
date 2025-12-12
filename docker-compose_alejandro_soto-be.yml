@@ -1,0 +1,33 @@
+# docker-compose -f docker-compose-be.yml up -d
+# docker-compose -f docker-compose-be.yml down
+version: '3'
+
+services:
+  backend:
+    image: alejandrosotocardenas/back-end:1.0
+    container_name: back-end
+    ports:
+      - "8088:8088"
+    environment:
+      - PORT=8088
+      - SERVER_URL=http://localhost:8088
+      - DB_URL=jdbc:sqlserver://sql-server:1433;databaseName=vinum_aw;encrypt=true;trustServerCertificate=true
+      - DB_USERNAME=sa
+      - DB_PASSWORD=VINUM25-07
+      - DB_DRIVER=com.microsoft.sqlserver.jdbc.SQLServerDriver
+    networks:
+      - my-network
+    command: >
+      sh -c "
+      echo 'Esperando que SQL Server esté disponible...';
+      until nc -z sql-server 1433; do
+        echo 'Aún no está listo, esperando 5s...';
+        sleep 5;
+      done;
+      echo 'SQL Server disponible — iniciando backend.';
+      java -jar /app/app.jar
+      "
+
+networks:
+  my-network:
+    external: true   # usa la red creada por el compose de la base de datos
